@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=super-secret-key-change-in-production-123456
+      - DATABASE_URL=sqlite:///./flowmind.db
+      # If you have an OpenAI Key, supply it here:
+      # - OPENAI_API_KEY=your-api-key
+    volumes:
+      - backend-data:/app
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  backend-data:
